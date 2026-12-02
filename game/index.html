@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhyme Heist — steal rhymes before the alarm blows</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- TITLE / HOW TO PLAY -->
+  <section id="screen-title" class="screen">
+    <p class="kicker">A WORD GAME IN THREE HEISTS</p>
+    <h1>RHYME<br>HEIST</h1>
+    <p class="tagline">Steal every rhyme. Beat the alarm. Empty the vault.</p>
+
+    <div class="rules">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li><strong>A target word is shown</strong> — e.g. <b>NIGHT</b>. Type words that rhyme with it and press <b>Enter</b>.</li>
+        <li><strong>Each rhyme is loot:</strong> 10 points per letter. Three rhymes in a row doubles the third (<b>COMBO x2</b>). A rhyme of 7+ letters is a <b>GOLDEN RHYME</b> (+25).</li>
+        <li><strong>Wrong words raise the ALARM:</strong> a real word that does not rhyme +12%, a word not in the book +8%, a rhyme already stolen +5%. At 100% you are <b>BUSTED</b> and the run ends.</li>
+        <li><strong>Three heists, 30 seconds each.</strong> The alarm cools 15% between heists. Most loot wins — and earns a thief's rank.</li>
+      </ol>
+      <p class="twist">THE TWIST: you are not guessing one hidden word — you are raiding a whole rhyme family against a rising alarm. Speed, vocabulary and nerve.</p>
+      <p class="targets">Tonight's vaults: <span id="title-targets"></span></p>
+    </div>
+
+    <button id="btn-start" class="big-btn" type="button">START THE HEIST</button>
+    <p class="controls">Controls: type + <b>Enter</b> to steal a rhyme · mouse works for every button · <b>Enter</b> also starts</p>
+    <button id="btn-sound" class="small-btn" type="button">SOUND: ON</button>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" class="screen">
+    <div class="hud">
+      <div class="hud-box"><span class="hud-label" id="hud-heist">HEIST 1 / 3</span></div>
+      <div class="hud-box hud-score-box"><span class="hud-label">LOOT</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">STREAK</span><span id="hud-streak" class="hud-value">—</span></div>
+    </div>
+
+    <div class="target-panel">
+      <p class="target-label">STEAL RHYMES FOR</p>
+      <p id="target-word" class="target-word">NIGHT</p>
+      <p id="target-hint" class="target-hint"></p>
+    </div>
+
+    <div class="meters">
+      <div class="meter">
+        <div class="meter-head"><span>TIME</span><span id="timer-text">30s</span></div>
+        <div class="meter-track"><div id="timer-fill" class="timer-fill"></div></div>
+      </div>
+      <div class="meter">
+        <div class="meter-head"><span>ALARM</span><span id="alarm-text">ALARM 0%</span></div>
+        <div class="meter-track"><div id="alarm-fill" class="alarm-fill alarm-low"></div></div>
+      </div>
+    </div>
+
+    <form id="guess-form" autocomplete="off">
+      <input id="guess-input" type="text" placeholder="type a rhyme…" maxlength="16" aria-label="Type a rhyme">
+      <button id="btn-steal" class="steal-btn" type="submit">STEAL IT</button>
+    </form>
+
+    <p id="golden-banner" class="golden-banner"></p>
+    <p id="feedback" class="feedback feedback-info">Steal rhymes for the target word!</p>
+
+    <div class="loot-panel">
+      <p class="loot-head"><span id="loot-count">0 stolen this heist</span><span id="heist-score">Heist loot: 0</span></p>
+      <div id="loot-list" class="loot-list"></div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section id="screen-end" class="screen">
+    <p class="kicker">THE JOB IS DONE</p>
+    <h1 id="end-title">THE VAULT IS EMPTY!</h1>
+    <p id="end-subtitle" class="tagline"></p>
+    <p class="end-score-label">TOTAL LOOT</p>
+    <p id="end-score" class="end-score">0</p>
+    <p class="end-rank">RANK: <span id="end-rank">ROOKIE</span></p>
+    <p id="end-rank-line" class="tagline"></p>
+    <div class="stats">
+      <div class="stat"><span class="stat-value" id="end-rhymes">0</span><span class="stat-label">RHYMES STOLEN</span></div>
+      <div class="stat"><span class="stat-value" id="end-streak">0</span><span class="stat-label">BEST STREAK</span></div>
+      <div class="stat"><span class="stat-value" id="end-best-heist">0</span><span class="stat-label">BEST HEIST</span></div>
+    </div>
+    <div id="end-heists" class="end-heists"></div>
+    <button id="btn-again" class="big-btn" type="button">PLAY AGAIN</button>
+    <p class="controls">Press <b>Enter</b> to run it back with fresh targets</p>
+  </section>
+
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+/* Rhyme Heist — vault at night: deep navy, gold loot, red alarm. System fonts
+   only (no network): Georgia for display type, system sans for the rest. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0d1226;
+  color: #f2ead8;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+#app { max-width: 980px; margin: 0 auto; padding: 28px 24px 40px; }
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+.kicker {
+  color: #f5c542;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-align: center;
+}
+
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 76px;
+  line-height: 0.95;
+  text-align: center;
+  color: #f5c542;
+  margin: 10px 0 8px;
+  text-shadow: 0 4px 0 #7a5c00;
+}
+
+.tagline { text-align: center; font-size: 19px; color: #cfc6ae; margin-bottom: 22px; }
+
+.rules {
+  background: #171d38;
+  border: 2px solid #f5c542;
+  border-radius: 12px;
+  padding: 20px 26px;
+  margin-bottom: 22px;
+}
+
+.rules h2 { color: #f5c542; font-size: 18px; letter-spacing: 2px; margin-bottom: 10px; }
+
+.rules ol { padding-left: 22px; font-size: 17px; line-height: 1.55; }
+.rules li { margin-bottom: 8px; }
+.rules b { color: #f5c542; }
+
+.twist {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #3a4370;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #ffe9a8;
+}
+
+.targets { margin-top: 10px; font-size: 15px; color: #9aa3c7; }
+.targets span { color: #f5c542; font-weight: 700; letter-spacing: 1px; }
+
+.big-btn {
+  display: block;
+  margin: 0 auto;
+  background: #f5c542;
+  color: #171204;
+  border: none;
+  border-radius: 10px;
+  padding: 16px 42px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+.big-btn:hover { background: #ffd75e; }
+
+.controls { text-align: center; font-size: 14px; color: #9aa3c7; margin-top: 14px; }
+.controls b { color: #f2ead8; }
+
+.small-btn {
+  display: block;
+  margin: 16px auto 0;
+  background: transparent;
+  color: #9aa3c7;
+  border: 1px solid #3a4370;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.small-btn:hover { color: #f2ead8; border-color: #f5c542; }
+
+/* ---- play screen ---- */
+.hud { display: flex; gap: 12px; margin-bottom: 16px; }
+.hud-box {
+  flex: 1;
+  background: #171d38;
+  border: 1px solid #3a4370;
+  border-radius: 10px;
+  padding: 10px 14px;
+  text-align: center;
+}
+.hud-score-box { border-color: #f5c542; }
+.hud-label { display: block; font-size: 12px; letter-spacing: 2px; color: #9aa3c7; }
+.hud-value { display: block; font-size: 26px; font-weight: 800; color: #f5c542; }
+
+.target-panel {
+  background: #171d38;
+  border: 2px solid #f5c542;
+  border-radius: 12px;
+  text-align: center;
+  padding: 14px 10px 12px;
+  margin-bottom: 14px;
+}
+.target-label { font-size: 13px; letter-spacing: 3px; color: #9aa3c7; }
+.target-word {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 64px;
+  font-weight: 700;
+  color: #f5c542;
+  line-height: 1.05;
+  letter-spacing: 6px;
+}
+.target-hint { font-size: 15px; color: #cfc6ae; margin-top: 4px; }
+
+.meters { display: flex; gap: 12px; margin-bottom: 14px; }
+.meter { flex: 1; }
+.meter-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+.meter-track { background: #232a4a; border-radius: 6px; height: 16px; overflow: hidden; }
+.timer-fill { height: 100%; background: #4da3ff; width: 100%; }
+.timer-fill.timer-low { background: #ff5a5a; }
+.alarm-fill { height: 100%; width: 0; }
+.alarm-low { background: #3fae6a; }
+.alarm-mid { background: #f5c542; }
+.alarm-high { background: #ff5a5a; }
+
+#guess-form { display: flex; gap: 10px; margin-bottom: 10px; }
+#guess-input {
+  flex: 1;
+  background: #ffffff;
+  color: #171204;
+  border: 2px solid #f5c542;
+  border-radius: 10px;
+  font-size: 26px;
+  padding: 12px 16px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+#guess-input::placeholder { color: #8a8a8a; text-transform: none; letter-spacing: 0; }
+.steal-btn {
+  background: #f5c542;
+  color: #171204;
+  border: none;
+  border-radius: 10px;
+  padding: 0 28px;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.steal-btn:hover { background: #ffd75e; }
+
+.golden-banner {
+  display: none;
+  text-align: center;
+  background: #f5c542;
+  color: #171204;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+.golden-banner.show { display: block; }
+
+.feedback { text-align: center; font-size: 18px; min-height: 26px; margin-bottom: 12px; }
+.feedback-good { color: #7be495; font-weight: 700; }
+.feedback-bad { color: #ff8a8a; font-weight: 700; }
+.feedback-info { color: #cfc6ae; }
+
+.loot-panel { background: #171d38; border: 1px solid #3a4370; border-radius: 12px; padding: 14px 16px; }
+.loot-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #9aa3c7;
+  margin-bottom: 10px;
+}
+.loot-list { display: flex; flex-wrap: wrap; gap: 8px; min-height: 34px; }
+.loot-chip {
+  background: #232a4a;
+  border: 1px solid #4da3ff;
+  color: #cfe4ff;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.loot-chip.loot-golden { border-color: #f5c542; color: #ffe9a8; background: #3a2f10; }
+
+/* ---- end screen ---- */
+.end-score-label { text-align: center; font-size: 14px; letter-spacing: 3px; color: #9aa3c7; margin-top: 10px; }
+.end-score {
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 96px;
+  font-weight: 700;
+  color: #f5c542;
+  line-height: 1;
+}
+.end-rank { text-align: center; font-size: 26px; font-weight: 800; letter-spacing: 2px; margin-top: 6px; }
+.end-rank span { color: #f5c542; }
+
+.stats { display: flex; gap: 12px; margin: 22px 0 14px; }
+.stat {
+  flex: 1;
+  background: #171d38;
+  border: 1px solid #3a4370;
+  border-radius: 10px;
+  padding: 14px 10px;
+  text-align: center;
+}
+.stat-value { display: block; font-size: 34px; font-weight: 800; color: #f5c542; }
+.stat-label { display: block; font-size: 12px; letter-spacing: 2px; color: #9aa3c7; margin-top: 4px; }
+
+.end-heists { max-width: 480px; margin: 0 auto 22px; }
+.end-heist-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 17px;
+  padding: 8px 4px;
+  border-bottom: 1px solid #3a4370;
+}
+.end-heist-row strong { color: #f5c542; }
