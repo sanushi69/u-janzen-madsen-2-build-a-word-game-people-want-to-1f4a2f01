@@ -1,0 +1,5 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #241a2e; }
+main { height: 100%; display: grid; place-items: center; }
+#loom { display: block; max-width: 100vw; max-height: 100vh; touch-action: none; }
+#status, #selftest { position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; }
